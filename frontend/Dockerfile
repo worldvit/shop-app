@@ -1,5 +1,6 @@
 # frontend: 정적 페이지만 제공. /api/* 경로는 앞단(로컬은 gateway, AWS는 ALB)이 API 서비스로 보낸다.
 FROM nginx:1.29-alpine AS base
+RUN apk upgrade --no-cache   # 기반 이미지 패키지를 수정 버전으로 갱신 (Trivy 관문)
 COPY index.html /usr/share/nginx/html/index.html
 
 # test: nginx 설정 문법 검사
